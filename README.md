@@ -98,7 +98,3 @@ identity seeding.
   duration) — including denials.
 - Errors reaching clients pass through `scrub_secrets`.
 
-## License
-
-Recommended: **MIT** (not yet published; no commit or push without owner
-approval).
