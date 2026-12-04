@@ -1,0 +1,257 @@
+/* ==========================================================================
+   ATLAS design system — "control room"
+   Dark-first. One signature accent (teal). Semantic CSS variables so a light
+   theme can be layered later by overriding the @theme block.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+@theme {
+  /* Type stacks — Inter for UI, JetBrains Mono for technical data */
+  --font-sans:
+    "Inter", "Inter var", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  /* Surfaces — near-black slate */
+  --color-bg: #070b10;
+  --color-surface: #0b1117;
+  --color-raised: #101a23;
+  --color-overlay: #131e28;
+
+  /* Hairlines — thin 1px borders at white/8 */
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-strong: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --color-ink: #e8eef4;
+  --color-muted: #93a4b3;
+  --color-faint: #5a6b78;
+
+  /* Signature accent — teal, used sparingly */
+  --color-accent: #2dd4bf;
+  --color-accent-strong: #5eead4;
+  --color-accent-soft: rgba(45, 212, 191, 0.12);
+  --color-accent-line: rgba(45, 212, 191, 0.35);
+
+  /* Status colors */
+  --color-ok: #3dd68c;
+  --color-warn: #f5b841;
+  --color-bad: #f1566b;
+  --color-info: #5aa9f0;
+
+  /* Status washes (badges, dots backgrounds) */
+  --color-ok-soft: rgba(61, 214, 140, 0.12);
+  --color-warn-soft: rgba(245, 184, 65, 0.12);
+  --color-bad-soft: rgba(241, 86, 107, 0.12);
+  --color-info-soft: rgba(90, 169, 240, 0.12);
+
+  /* Sharp, geometric radii */
+  --radius-xs: 3px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --raised: var(--color-raised);
+  --hairline: var(--color-hairline);
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --faint: var(--color-faint);
+  --accent: var(--color-accent);
+  --ok: var(--color-ok);
+  --warn: var(--color-warn);
+  --bad: var(--color-bad);
+  /* A light theme later = override the vars above + flip color-scheme. */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-hairline);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(45, 212, 191, 0.28);
+    color: #fff;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+  /* Thin dark scrollbars everywhere — control room feel */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  /* Technical data (model ids, latencies, JSON, ids) */
+  .font-technical {
+    font-family: var(--font-mono);
+    font-feature-settings: "zero" 1;
+    font-size: 0.92em;
+    letter-spacing: -0.01em;
+  }
+
+  /* Subtle card elevation: hairline + faint top highlight */
+  .elevated {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.03) inset,
+      0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+/* Status dot pulse — used for live/running indicators */
+@keyframes atlas-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 0 3px color-mix(in oklab, currentColor 25%, transparent);
+  }
+}
+.dot-pulse {
+  animation: atlas-pulse 1.6s ease-in-out infinite;
+}
+
+/* Streaming text caret */
+@keyframes atlas-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.stream-caret::after {
+  content: "▍";
+  margin-left: 1px;
+  color: var(--color-accent);
+  animation: atlas-caret 0.9s steps(1) infinite;
+}
+
+/* Skeleton shimmer */
+@keyframes atlas-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 37%,
+    rgba(255, 255, 255, 0.04) 63%
+  );
+  background-size: 800px 100%;
+  animation: atlas-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-xs);
+}
+
+/* Toast slide-in */
+@keyframes atlas-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.toast-in {
+  animation: atlas-toast-in 0.18s ease-out;
+}
+
+/* Modal fade/scale */
+@keyframes atlas-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.modal-in {
+  animation: atlas-modal-in 0.14s ease-out;
+}
+
+@keyframes atlas-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade-in {
+  animation: atlas-fade-in 0.2s ease-out;
+}

@@ -1,0 +1,12 @@
+[project]
+name = "atlas"
+version = "0.1.0"
+description = "ATLAS — personal AI environment: model orchestration, agents, tools, memory"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["backend", "."]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]

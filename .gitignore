@@ -1,0 +1,20 @@
+# ATLAS .gitignore
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.env
+*.db
+*.db-wal
+*.db-shm
+data/
+logs/
+node_modules/
+dist/
+frontend/.vite/
+*.log
+.DS_Store
+.idea/
+.vscode/
